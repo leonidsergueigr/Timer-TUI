@@ -69,4 +69,4 @@ seconds Timer::displayed() const {
                                   : std::chrono::floor<seconds>(value_);
 }
 
-}  // namespace minuteur
+}

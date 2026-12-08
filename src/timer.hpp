@@ -42,4 +42,4 @@ class Timer {
   Clock::time_point last_update_{};
 };
 
-}  // namespace minuteur
+}
