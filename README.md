@@ -2,6 +2,8 @@
 
 [Français](#français) · [English](#english)
 
+![Décompte de trois secondes, puis passage au chronomètre et à l’anglais.](docs/minuteur-demo.gif)
+
 ## Français
 
 Compte à rebours et chronomètre dans le terminal, en C++20 avec FTXUI. L’affichage à volets indique les heures, les minutes et les secondes jusqu’à `99:59:59`.
