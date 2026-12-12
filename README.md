@@ -2,7 +2,7 @@
 
 [Français](#français) · [English](#english)
 
-![Décompte de trois secondes, puis passage au chronomètre et à l’anglais.](docs/minuteur-demo.gif)
+![Démonstration du décompte, du chronomètre et des changements de thème et de langue dans Minuteur TUI v1.0.0.](docs/minuteur-demo.gif)
 
 ## Français
 
