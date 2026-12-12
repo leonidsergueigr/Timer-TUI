@@ -1,6 +1,8 @@
 #include <algorithm>
 #include <chrono>
+#include <fstream>
 #include <optional>
+#include <string>
 #include <thread>
 
 #include <ftxui/component/app.hpp>
@@ -9,8 +11,10 @@
 #include <ftxui/component/loop.hpp>
 #include <ftxui/screen/terminal.hpp>
 
+#include "config.hpp"
 #include "display.hpp"
 #include "language.hpp"
+#include "theme.hpp"
 #include "timer.hpp"
 
 namespace {
@@ -77,6 +81,14 @@ int main() {
   auto language = LoadLanguage();
   bool language_saved = true;
 
+  const auto theme_directory = ConfigPath("themes");
+  const auto theme_file = ConfigPath("theme");
+  auto themes = LoadThemes(theme_directory);
+  std::string saved_theme;
+  std::getline(std::ifstream(theme_file), saved_theme);
+  std::size_t theme = FindTheme(themes, saved_theme).value_or(0);
+  bool theme_saved = true;
+
   auto screen = ftxui::App::Fullscreen();
   screen.TrackMouse(false);
   const auto renderer = ftxui::Renderer([&] {
@@ -85,7 +97,7 @@ int main() {
         language == Language::Automatic ? system_language : language;
     return RenderTimer(*active, selected, TextFor(effective_language),
                        LanguageLabel(language, system_language), language_saved,
-                       size.dimx, size.dimy);
+                       themes[theme], theme_saved, size);
   });
 
   const auto input = ftxui::CatchEvent(renderer, [&](Event event) {
@@ -100,6 +112,14 @@ int main() {
     if (event == Event::Character('l') || event == Event::Character('L')) {
       language = NextLanguage(language);
       language_saved = SaveLanguage(language);
+      return true;
+    }
+    if (event == Event::Character('t') || event == Event::Character('T')) {
+      const auto current_name = themes[theme].name;
+      themes = LoadThemes(theme_directory);
+      const auto previous = FindTheme(themes, current_name);
+      theme = previous ? (*previous + 1) % themes.size() : 0;
+      theme_saved = SaveSetting(theme_file, themes[theme].name);
       return true;
     }
     if (event == Event::Tab || event == Event::TabReverse) {

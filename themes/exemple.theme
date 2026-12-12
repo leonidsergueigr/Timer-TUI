@@ -1,0 +1,21 @@
+# Lignes "cle = valeur". Les commentaires commencent en début de ligne.
+# Couleurs au format #RRGGBB (terminal "truecolor" recommandé).
+
+background   = #0b1d2a
+card_top     = #16344a
+card_bottom  = #102a3d
+hinge        = #06121b
+border       = #2f6682
+digit_top    = #e6f7ff
+digit_bottom = #bfe3f2
+text         = #e6f7ff
+muted        = #7fa6ba
+accent       = #4fd6c2
+accent_soft  = #3aa595
+
+# rounded | light | heavy | double | dashed | none
+border_style = rounded
+
+# Un caractère d'une seule colonne
+digit_char = █
+hinge_char = ▀

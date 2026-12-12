@@ -29,6 +29,9 @@ struct Messages {
   std::string_view duration;
   std::string_view language;
   std::string_view session_only;
+  std::string_view theme;
+  std::string_view ignored_line;
+  std::string_view ignored_lines;
 };
 
 Language SystemLanguage();

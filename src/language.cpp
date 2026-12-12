@@ -1,11 +1,9 @@
 #include "language.hpp"
 
-#include <cstdlib>
-#include <filesystem>
 #include <fstream>
-#include <random>
 #include <string>
-#include <system_error>
+
+#include "config.hpp"
 
 namespace minuteur {
 namespace {
@@ -32,6 +30,9 @@ constexpr Messages french{
     .duration = "Durée",
     .language = "Langue",
     .session_only = "cette session",
+    .theme = "Thème",
+    .ignored_line = "ligne ignorée",
+    .ignored_lines = "lignes ignorées",
 };
 
 constexpr Messages english{
@@ -56,26 +57,10 @@ constexpr Messages english{
     .duration = "Duration",
     .language = "Language",
     .session_only = "this session",
+    .theme = "Theme",
+    .ignored_line = "ignored line",
+    .ignored_lines = "ignored lines",
 };
-
-namespace fs = std::filesystem;
-
-std::string_view Environment(const char* name) {
-  const char* value = std::getenv(name);
-  return value ? std::string_view(value) : std::string_view{};
-}
-
-fs::path LanguagePath() {
-  fs::path config(Environment("XDG_CONFIG_HOME"));
-  if (config.is_absolute()) {
-    return config / "minuteur" / "language";
-  }
-  const fs::path home(Environment("HOME"));
-  if (home.is_absolute()) {
-    return home / ".config" / "minuteur" / "language";
-  }
-  return {};
-}
 
 std::string_view LanguageCode(Language preference) {
   switch (preference) {
@@ -115,7 +100,7 @@ Language NextLanguage(Language preference) {
 }
 
 Language LoadLanguage() {
-  std::ifstream input(LanguagePath());
+  std::ifstream input(ConfigPath("language"));
   std::string code;
   input >> code;
   if (code == LanguageCode(Language::French)) {
@@ -128,31 +113,7 @@ Language LoadLanguage() {
 }
 
 bool SaveLanguage(Language preference) {
-  const auto path = LanguagePath();
-  if (path.empty()) {
-    return false;
-  }
-
-  std::error_code error;
-  fs::create_directories(path.parent_path(), error);
-  if (error) {
-    return false;
-  }
-
-  auto temporary = path;
-  temporary += "." + std::to_string(std::random_device{}());
-  std::ofstream output(temporary);
-  output << LanguageCode(preference) << '\n';
-  output.close();
-  if (output) {
-    fs::rename(temporary, path, error);
-    if (!error) {
-      return true;
-    }
-  }
-
-  fs::remove(temporary, error);
-  return false;
+  return SaveSetting(ConfigPath("language"), LanguageCode(preference));
 }
 
 const Messages& TextFor(Language language) {

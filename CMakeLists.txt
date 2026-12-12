@@ -10,7 +10,14 @@ FetchContent_Declare(ftxui
 )
 FetchContent_MakeAvailable(ftxui)
 
-add_executable(minuteur src/main.cpp src/display.cpp src/language.cpp src/timer.cpp)
+add_executable(minuteur
+    src/config.cpp
+    src/display.cpp
+    src/language.cpp
+    src/main.cpp
+    src/theme.cpp
+    src/timer.cpp
+)
 target_compile_features(minuteur PRIVATE cxx_std_20)
 set_target_properties(minuteur PROPERTIES CXX_EXTENSIONS OFF)
 target_link_libraries(minuteur PRIVATE ftxui::component Threads::Threads)
